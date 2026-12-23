@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Rosa y Guillermo//Boda 2027//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:boda-rosa-guillermo-20270424@guimuloml-svg.github.io
+DTSTAMP:20261218T000000Z
+DTSTART:20270424T094500Z
+DTEND:20270425T000000Z
+SUMMARY:Boda de Rosa & Guillermo
+LOCATION:Real Iglesia Conventual de San Agustín\, Córdoba
+DESCRIPTION:Ceremonia 11:45 h · Banquete 14:00 h en Finca El Cercado · Fiesta 18:00 h\nhttps://guimuloml-svg.github.io/boda-rosa-guillermo-2027/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:¡Mañana es la boda de Rosa & Guillermo!
+END:VALARM
+END:VEVENT
+END:VCALENDAR

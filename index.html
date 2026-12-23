@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>Rosa & Guillermo | Nuestra boda · 24.04.2027</title>
+<meta name="description" content="Nos casamos el 24 de abril de 2027 en Córdoba. Toda la información de nuestra boda: horarios, lugares y confirmación de asistencia.">
+<meta name="theme-color" content="#3D503F">
+
+<!-- Vista previa al compartir (WhatsApp, Telegram, redes) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Rosa & Guillermo · ¡Nos casamos!">
+<meta property="og:description" content="24 · 04 · 2027 — Córdoba. Toda la información y confirmación de asistencia.">
+<meta property="og:url" content="https://guimuloml-svg.github.io/boda-rosa-guillermo-2027/">
+<meta property="og:image" content="https://guimuloml-svg.github.io/boda-rosa-guillermo-2027/imagenes/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" sizes="32x32" href="imagenes/favicon-32.png?v=6">
+<link rel="icon" type="image/png" sizes="512x512" href="imagenes/icono-512.png?v=6">
+<link rel="apple-touch-icon" href="imagenes/apple-touch-icon.png?v=6">
+
+<!-- Precarga de la portada para que aparezca cuanto antes -->
+<link rel="preload" as="image" href="imagenes/portada-fondo.webp?v=3" type="image/webp">
+<link rel="preload" as="image" href="imagenes/portada-pareja.webp?v=2" type="image/webp">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --marfil:#F5F2E9;
+  --blanco:#FCFAF5;
+  --verde:#3D503F;
+  --oliva:#777B5D;
+  --texto:#35382F;
+  --beige:#D9CFB9;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:Montserrat,system-ui,sans-serif;
+  --alto-nav:calc(56px + env(safe-area-inset-top, 0px));   /* en móvil la barra se extiende bajo la hora y la batería */
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#1d1d1b}
+/* Accesibilidad: los textos nunca bajan del tamaño del diseño, pero crecen si la persona
+   tiene configurada una letra más grande (navegador, o Tamaño del texto en iPhone).
+   --u es 1px con la letra por defecto: 1rem/16 en general, 1rem/17 en iOS (su tamaño base). */
+:root{--u:calc(1rem / 16)}
+@supports (font:-apple-system-body){
+  html{font:-apple-system-body;font-weight:400;line-height:normal}
+  :root{--u:calc(1rem / 17)}
+}   /* oscuro como la portada: Safari tiñe con él la zona de la hora */
+main{background:var(--marfil)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body{
+  margin:0;
+  color:var(--texto);
+  font-family:var(--serif);
+  -webkit-font-smoothing:antialiased;
+}
+
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+
+section[id]{scroll-margin-top:calc(var(--alto-nav) - 3px)}   /* la sección entra un poco bajo la barra: sin rendija de la anterior por redondeos en móvil */
+
+.contenedor{max-width:1250px;margin:auto}
+
+.etiqueta{
+  font-family:var(--sans);
+  font-size:max(11px,calc(11 * var(--u)));
+  font-weight:500;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+h1,h2,h3{font-weight:300;margin-top:0}
+h1{font-size:clamp(48px,8cqw,95px);line-height:1}
+h2{font-size:clamp(36px,5cqw,57px);line-height:1.1}
+p{font-size:max(19px,calc(19 * var(--u)));line-height:1.65}
+.cursiva{font-style:italic}
+
+:focus-visible{outline:2px solid var(--oliva);outline-offset:3px}
+
+/* ───────── NAVEGACIÓN ───────── */
+
+.navegacion{
+  position:fixed;
+  inset:0 0 auto;
+  height:var(--alto-nav);
+  z-index:20;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:clamp(14px,3cqw,34px);
+  padding:env(safe-area-inset-top, 0px) 16px 0;
+  overflow-x:auto;
+  white-space:nowrap;
+  scrollbar-width:none;
+  transition:box-shadow .4s;
+}
+.navegacion::-webkit-scrollbar{display:none}
+
+.navegacion a{
+  color:#fff;
+  text-decoration:none;
+  font:500 11px var(--sans);
+  letter-spacing:1.5px;
+  padding:12px 0;            /* área táctil cómoda */
+  opacity:.9;
+}
+.navegacion a:hover{opacity:1}
+
+/* Subrayado: una sola línea que se desliza de un enlace a otro (sección actual o ratón) */
+.navegacion a.activo{opacity:1}
+.nav-linea{
+  position:absolute;
+  left:0;
+  top:0;
+  height:1px;
+  width:1px;
+  background:#fff;
+  transform-origin:0 0;
+  opacity:0;
+  pointer-events:none;
+  transition:transform .45s cubic-bezier(.65,0,.25,1),opacity .3s ease;
+}
+@media (prefers-reduced-motion:reduce){.nav-linea{transition:opacity .3s ease}}
+
+/* Al salir de la portada la barra se vuelve verde poco a poco, al ritmo del scroll
+   (--nav va de 0 a 1 en los últimos 160 px de la portada), sin cambio de golpe */
+.navegacion{background:rgba(61,80,63,calc(.94 * var(--nav,0)))}
+.navegacion.solida{
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  box-shadow:0 2px 20px rgba(0,0,0,.12);
+}
+
+/* ───────── PORTADA CON PARALLAX ─────────
+   Capas (de atrás a delante):
+   1. fondo   → la foto completa, se mueve más lento
+   2. velo    → degradado para que el texto se lea
+   3. texto   → se hunde y desaparece detrás de la pareja
+   4. pareja  → silueta recortada, va con el scroll
+   Las dos imágenes comparten tamaño y object-position para encajar al píxel. */
+
+.portada{
+  --p:0;                     /* progreso de scroll 0→1, lo actualiza el JS */
+  position:relative;
+  height:100vh;
+  height:100lvh;             /* pantalla completa: también por debajo de las barras del navegador */
+  height:calc(100lvh + env(safe-area-inset-bottom, 0px));
+  min-height:620px;
+  overflow:hidden;
+  color:#fff;
+  background:#1d1d1b;
+  text-align:center;
+}
+
+.capa{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  will-change:transform;
+}
+
+.capa-fondo,
+.capa-pareja{
+  object-fit:cover;
+  object-position:41% 60%;   /* la pareja (entre sus cabezas) queda centrada en móvil */
+  filter:brightness(.85);
+}
+
+/* Parallax en tres velocidades: la escena (fondo original + pareja recortada, siempre juntos,
+   así no asoman contornos) baja algo más despacio que el scroll, y el texto aún más, por detrás. */
+.capa-fondo,
+.capa-pareja{transform:translate3d(0,calc(var(--p) * 18%),0)}
+
+.capa-velo{
+  background:linear-gradient(to bottom,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 28%,rgba(0,0,0,0) 45%);
+}
+
+.capa-texto{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:calc(var(--alto-nav) + 9svh) 20px 0;
+  transform:translate3d(0,calc(var(--p) * 88%),0);
+  opacity:calc(1 - var(--p) * 2.2);   /* a ~45 % del scroll ya está oculto tras la pareja */
+}
+
+.capa-pareja{pointer-events:none}
+
+
+/* Donde el navegador lo permite, el parallax lo mueve él mismo atado al scroll
+   (va en el compositor, sin el retraso del JS en el scroll con inercia de iOS).
+   Recorre el alto de la portada: de 0 a 100lvh. */
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    .js .capa-fondo,
+    .js .capa-pareja{animation:paralaje-escena linear both;animation-timeline:scroll(root);animation-range:0 100lvh}
+    .js .capa-texto{animation:paralaje-texto linear both;animation-timeline:scroll(root);animation-range:0 100lvh}
+  }
+}
+/* Móviles antiguos sin esa función: mejor una portada quieta que un parallax a saltos */
+@supports not (animation-timeline:scroll()){
+  @media (pointer:coarse){
+    .capa-fondo,.capa-pareja,.capa-texto{transform:none}
+    .capa-texto{opacity:1}
+  }
+}
+@keyframes paralaje-escena{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(0,18%,0)}
+}
+@keyframes paralaje-texto{
+  0%{transform:translate3d(0,0,0);opacity:1}
+  45%{opacity:0}
+  100%{transform:translate3d(0,88%,0);opacity:0}
+}
+
+/* Entrada al abrir la web: la escena entera (fondo + pareja juntos, para que no
+   se desencajen) hace un zoom lento hacia atrás y el texto aparece por partes,
+   pasando de borroso a nítido. Arranca cuando las dos imágenes están listas. */
+.escena{position:absolute;inset:0}
+
+.js .portada:not(.lista) .escena{transform:scale(1.08)}
+.js .portada:not(.lista) .entra{opacity:0}
+
+.js .portada.lista .escena{animation:escena 1.8s cubic-bezier(.2,.7,.2,1) both}
+.js .portada.lista .entra{animation:entra .7s cubic-bezier(.2,.7,.2,1) var(--retraso,0s) both}
+
+@keyframes escena{
+  from{transform:scale(1.08)}
+  to{transform:scale(1)}
+}
+@keyframes entra{
+  from{opacity:0;filter:blur(12px);transform:translateY(16px)}
+  to{opacity:1;filter:blur(0);transform:none}
+}
+
+.portada .etiqueta{margin:0 0 6px;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+
+.portada h1{
+  font-size:clamp(40px,12cqw,99px);
+  white-space:nowrap;
+  margin:0 0 10px;
+  text-shadow:0 2px 30px rgba(0,0,0,.35);
+}
+
+.creditos-portada{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:14px;
+}
+.creditos-portada p{margin:0;font-size:max(clamp(17px,2.2cqw,23px),calc(17 * var(--u)))}
+.creditos-portada .punto{opacity:.6}
+
+/* Indicador de scroll */
+.bajar{
+  position:absolute;
+  left:50%;
+  bottom:22px;
+  z-index:5;
+  width:22px;
+  height:36px;
+  margin-left:-11px;
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:12px;
+  opacity:calc(1 - var(--p) * 4);
+}
+.js .portada.lista .bajar.entra{animation-name:entra-suave}
+/* En móvil se coloca desde arriba, sobre la parte que se ve con las barras del navegador
+   desplegadas, y con margen de sobra para la barra flotante de Safari (iOS 26) */
+@media (pointer:coarse){
+  .bajar{bottom:auto;top:calc(100svh - 36px - 14px)}
+}
+@keyframes entra-suave{from{opacity:0}}
+.bajar::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:7px;
+  width:2px;
+  height:7px;
+  margin-left:-1px;
+  border-radius:2px;
+  background:#fff;
+  animation:bajar 1.8s infinite;
+}
+@keyframes bajar{
+  0%{transform:translateY(0);opacity:1}
+  70%{transform:translateY(12px);opacity:0}
+  100%{opacity:0}
+}
+
+@media (min-width:768px){
+  .capa-texto{padding-top:calc(var(--alto-nav) + 6svh)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .capa{transform:none !important;opacity:1 !important}
+  .bajar::after{animation:none}
+  .js .portada .escena,
+  .js .portada .entra{animation:none !important;transform:none !important;opacity:1 !important}
+}
+
+/* ───────── INTRODUCCIÓN ───────── */
+
+.intro{
+  background:var(--blanco);
+  text-align:center;
+  padding:100px 20px 70px;
+}
+.intro p{max-width:650px;margin:20px auto}
+
+/* Cuenta atrás: días en grande, con la fecha debajo */
+.intro .cuenta-atras{margin:30px auto 0;color:var(--verde)}
+.intro .cuenta-atras::before{          /* filete verde que separa la cuenta atrás */
+  content:"";
+  display:block;
+  width:56px;
+  height:1px;
+  margin:0 auto 22px;
+  background:var(--oliva);
+  opacity:.55;
+}
+.contadores{display:flex;justify-content:center;gap:clamp(36px,7cqw,80px)}
+.cuenta-atras .contador-numero{
+  font-size:clamp(72px,12cqw,120px);
+  line-height:1;
+  font-weight:400;
+  color:var(--oliva);
+  font-variant-numeric:tabular-nums;
+}
+.cuenta-atras .contador-etiqueta,
+.cuenta-atras .cuenta-fecha{
+  font:500 11px var(--sans);
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin:10px 0 0;
+}
+.cuenta-atras .contador-etiqueta{margin-top:24px}   /* deja sitio a los números que bajan (7, 9) */
+.intro .cuenta-atras .cuenta-fecha{margin:26px auto 0;letter-spacing:4px}
+/* ───── Botón único de la web: recto, borde fino con doble marco y un relleno
+   que sube desde abajo al pasar. .boton-claro es la versión para fondos verdes. */
+.boton{
+  --tinta:var(--verde);        /* borde y texto */
+  --relleno:var(--verde);      /* color que sube al pasar */
+  --sobre-relleno:var(--marfil);
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  margin-top:18px;
+  padding:16px 30px;
+  border:1px solid var(--tinta);
+  border-radius:0;
+  outline:1px solid color-mix(in srgb,var(--tinta) 28%,transparent);   /* segundo marco fino */
+  outline-offset:4px;
+  color:var(--tinta);
+  background:transparent;
+  text-decoration:none;
+  font:500 11px var(--sans);
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  overflow:hidden;
+  isolation:isolate;
+  transition:color .45s ease,outline-offset .45s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.boton-claro{
+  --tinta:var(--marfil);
+  --relleno:var(--marfil);
+  --sobre-relleno:var(--verde);
+}
+.boton::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:var(--relleno);
+  transform:scaleY(0);
+  transform-origin:bottom;
+  transition:transform .45s cubic-bezier(.7,0,.2,1);
+}
+.boton-icono{
+  width:18px;
+  height:18px;
+  flex:none;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.4;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transition:transform .45s ease;
+}
+
+.boton:hover,
+.boton:focus-visible,
+.boton:active,
+.boton.anadido{color:var(--sobre-relleno);outline-offset:7px}
+.boton:hover::before,
+.boton:focus-visible::before,
+.boton:active::before,
+.boton.anadido::before{transform:scaleY(1)}
+
+/* Detalle de cada icono al pasar */
+.boton:hover .icono-mapa{transform:translateY(-2px)}
+.boton:hover .icono-sobre{transform:translateX(3px)}
+
+@media (prefers-reduced-motion:reduce){
+  .boton,.boton::before,.boton-icono{transition:none}
+}
+
+/* ───────── HISTORIA ───────── */
+
+.historia{
+  padding:100px 8% 0;          /* sin aire abajo: las figuras se apoyan en el cambio de color */
+  background:var(--marfil);
+}
+.historia-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:stretch;
+}
+.historia img{
+  align-self:start;   /* arriba, a la altura de "Nuestra historia" */
+  width:100%;
+  height:520px;
+  object-fit:cover;
+}
+.historia-texto{max-width:480px}
+.historia-texto p{font-size:max(20px,calc(20 * var(--u)))}
+.historia-texto h2{font-weight:500}   /* algo más de cuerpo que el resto de títulos */
+.historia-texto p{text-wrap:pretty}   /* sin palabras sueltas en la última línea */
+.historia-texto h2 + p{text-wrap:balance}   /* primer párrafo: líneas parejas, sin "en uno." solo abajo */
+@media (max-width:767px){
+  /* "En un lugar de La Mancha..." en una sola línea: el tamaño se ajusta al ancho del móvil */
+  .historia-texto h2{font-size:min(36px,7.6cqw);white-space:nowrap}
+}
+/* Córdoba y Valdepeñas: el trazo que las marca baja y dibuja las dos ciudades */
+.historia-texto{position:relative;display:flex;flex-direction:column}
+.historia-cuerpo{margin-top:0}   /* el texto arriba, alineado con la foto; las figuras abajo del todo */
+.historia-texto > .dos-ciudades{margin-top:auto}
+/* La línea de suelo (y=118 de 122) cae justo sobre el borde de la sección */
+.dos-ciudades svg{display:block;margin-bottom:calc(-4 / 98 * 100% * 98 / 222)}
+.marca{white-space:nowrap}
+.dc-recorrido{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  pointer-events:none;
+}
+/* Un único trazo: mismo color y grosor real en marcas, vuelo y figuras */
+.historia-texto{--grosor-trazo:1.4px}
+.dc-recorrido path{
+  fill:none;
+  stroke:var(--oliva);
+  stroke-width:var(--grosor-trazo);
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.dos-ciudades{position:relative;z-index:1;margin:30px 0 0;max-width:250px} /* encima del recorrido: las aspas tapan la torre */
+.dos-ciudades svg{display:block;width:100%;height:auto;overflow:visible}
+.dos-ciudades path{
+  fill:none;
+  stroke:var(--oliva);
+  stroke-width:var(--grosor-figura,1); /* = --grosor-trazo / escala del SVG (lo calcula el JS) */
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+/* Huecos de los arcos (de arriba y de abajo) y de la puerta: se funden con el color de la
+   sección siguiente cuando ya está todo dibujado */
+.dos-ciudades .dc-hueco{fill:var(--blanco);stroke:none}
+.js .dos-ciudades .dc-hueco{opacity:0;transition:opacity .9s ease}
+.js .aterrizado .dc-hueco,
+.js .dos-ciudades .dc-hueco.visible{opacity:1}
+.dos-ciudades .dc-aspa,
+.dos-ciudades .dc-buje{fill:var(--marfil);stroke:var(--oliva);stroke-width:var(--grosor-figura,1);fill-opacity:var(--relleno-aspas,1)}
+
+/* Secuencia guiada por el scroll:
+   1. al bajar se marcan las palabras a mano (círculo y subrayado)
+   2. al bajar, cada marca se despega y vuela hasta su figura
+   3. al aterrizar se dibujan las siluetas, luego los detalles y giran las aspas
+   Todo después de las marcas va ligado al scroll: al subir se deshace. */
+.js .historia-texto .trazo{stroke-dasharray:1 1.1;stroke-dashoffset:1.02}
+@keyframes trazo{from{stroke-dashoffset:1.02}to{stroke-dashoffset:0}}
+/* Cada ciudad es un único trazo: palabra → vuelo → silueta. El JS mueve la parte visible */
+.js .dc-ruta{opacity:0}
+.js .historia-texto.marcado .dc-ruta{transition:stroke-dasharray .2s ease-out,stroke-dashoffset .2s ease-out}
+.js .historia-texto.ruta-activa .dc-silueta{visibility:hidden}
+.js .dos-ciudades .trazo{transition:stroke-dashoffset .2s ease-out}
+
+.js .dc-buje{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:center;transition:opacity .2s ease-out,transform .2s ease-out}
+.js .aterrizado .dc-buje{opacity:1;transform:none}
+
+
+/* Las aspas giran despacio una vez dibujado */
+.dc-aspas{transform-box:view-box;transform-origin:166px 66px}
+.dc-aspas{transition:transform .2s ease-out}
+
+@media (max-width:767px){
+  .dos-ciudades{margin:26px auto 0}
+  .historia{padding-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .historia-texto .trazo{animation:none !important;stroke-dashoffset:0}
+  .js .dc-buje{transition:none}
+}
+
+
+
+/* ───────── NOS CASAMOS ───────── */
+
+.nos-casamos{
+  background:var(--blanco);
+  text-align:center;
+  padding:100px 20px;
+}
+.nos-casamos p{max-width:650px;margin:20px auto}
+
+/* ───────── HORARIOS ───────── */
+
+.horarios{
+  background:var(--verde);
+  color:var(--marfil);
+  padding:95px 8%;
+  text-align:center;
+}
+.horarios-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:35px;
+  margin-top:55px;
+}
+.horario h3{font-size:max(31px,calc(31 * var(--u)));margin-bottom:8px}
+.horario p{font-size:max(17px,calc(17 * var(--u)));margin:8px 0}
+.horario .hora{font-size:max(22px,calc(22 * var(--u)))}
+
+/* ───── Recorrido del día: un camino que cruza de lado a lado ───── */
+
+.horarios{position:relative;overflow:hidden}
+
+/* El camino (SVG generado por JS con la posición real de cada hito).
+   Cubre toda la sección: en escritorio cruza en ondas; en móvil serpentea
+   de un lado a otro por los márgenes, sin pisar el texto. */
+.camino{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.camino-trazo{
+  fill:none;
+  stroke-width:1.3;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-dasharray:6 8;          /* trazos de sendero */
+}
+.camino-base{stroke:rgba(217,207,185,.25)}          /* sendero tenue, siempre de lado a lado */
+.camino-recorrido{stroke:rgba(245,242,233,.9)}      /* lo ya recorrido, más claro */
+/* Versión discreta: punteado fino; se sigue dibujando con el scroll, pero sin destacar. */
+.camino-trazo{stroke-width:1;stroke-dasharray:2 9}
+.camino-base{stroke:rgba(217,207,185,.2)}
+.camino-recorrido{stroke:rgba(245,242,233,.6)}
+.camino-mascara{
+  fill:none;
+  stroke:#fff;
+  stroke-width:10;
+  transition:stroke-dashoffset .25s linear;
+}
+
+/* Hito: icono de línea fina, sin círculo. El fondo verde (invisible) solo
+   abre un hueco en el camino alrededor del icono. */
+.hito{
+  position:relative;
+  z-index:1;
+  width:88px;
+  height:88px;
+  margin:0 auto;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  color:var(--marfil);
+  transition:color .2s ease,transform .25s cubic-bezier(.3,1.6,.5,1),opacity .2s ease;
+}
+.hito svg{
+  width:64px;
+  height:64px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:.95;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .7s ease;   /* se enciende a blanco con un fundido */
+}
+
+@media (max-width:767px){
+  .horario{padding:0 24px}
+}
+
+/* Apagado → encendido cuando llega el camino (sin JS: todo encendido) */
+.js .horario:not(.encendido) .hito svg{opacity:.22;transform:scale(.85)}  /* solo el dibujo: el hueco del camino se mantiene */
+
+@media (prefers-reduced-motion:reduce){
+  .hito,.hito svg,.camino-mascara{transition:none}
+}
+
+/* ───────── LUGARES ───────── */
+
+.lugar{
+  padding:100px 8%;
+  text-align:center;
+  background:var(--marfil);
+}
+.lugar > p{max-width:650px;margin:20px auto}
+.ubicaciones-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+  margin-top:50px;
+}
+.ubicacion{
+  background:var(--blanco);
+  padding:25px 25px 35px;
+  display:flex;flex-direction:column;align-items:center;
+}
+.ubicacion .boton{margin-top:auto}   /* los dos botones abajo, alineados aunque los textos midan distinto */
+.ubicacion p:last-of-type{margin-bottom:24px}
+.ubicacion img{
+  width:100%;
+  height:280px;
+  object-fit:cover;
+  margin-bottom:25px;
+}
+.ubicacion h3{font-size:max(31px,calc(31 * var(--u)));margin-bottom:10px}
+.ubicacion p{font-size:max(17px,calc(17 * var(--u)));margin:6px 0}
+
+/* ───────── INFORMACIÓN ───────── */
+
+.informacion{
+  background:var(--blanco);
+  padding:95px 8%;
+  text-align:center;
+}
+.informacion > p{max-width:650px;margin:20px auto}
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:35px;
+  margin-top:50px;
+}
+.info-item{padding:0 20px}   /* sin relleno vertical: no tiene fondo y solo sumaba aire a la sección */
+.info-item > :last-child,
+.horario > :last-child{margin-bottom:0}   /* el aire del final lo pone solo la sección, igual en todas */
+.info-icono{
+  display:block;
+  width:56px;
+  height:56px;
+  margin:0 auto 18px;
+  fill:none;
+  stroke:var(--oliva);
+  stroke-width:1.1;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.info-item h3{font-size:max(31px,calc(31 * var(--u)));margin-bottom:10px}
+.info-item p{font-size:max(17px,calc(17 * var(--u)))}
+
+/* ───────── CONFIRMACIÓN ───────── */
+
+.confirmacion{
+  background:var(--verde);
+  color:var(--marfil);
+  padding:105px 20px;
+  text-align:center;
+}
+.confirmacion h2{margin-bottom:30px}
+.confirmacion p{max-width:620px;margin:20px auto}
+.confirmacion .intro-form{margin-bottom:40px}
+.confirmacion .boton{margin:10px 0 30px}
+.confirmacion .plazo{font-size:max(16px,calc(16 * var(--u)))}
+
+/* ───────── DESPEDIDA ───────── */
+
+.final{
+  background:var(--marfil);
+  text-align:center;
+  padding:80px 20px;
+}
+.final img{
+  width:100%;
+  max-width:750px;
+  height:420px;
+  object-fit:cover;
+  object-position:center 40%;
+  margin:25px auto 40px;
+}
+.final h2{margin-bottom:10px}
+/* Firma escrita a pluma: la tinta aparece siguiendo el trazo de cada letra */
+.firma{margin:10px auto 0;width:clamp(120px,16.67cqw,190px)}   /* letras de 36–57px, igual que el h2 original */
+.firma svg{display:block;width:100%;height:auto;overflow:visible}
+.pluma{font-family:var(--serif);font-weight:300;font-size:60px;fill:currentColor}
+.pluma-mano{fill:none;stroke:#fff;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.js .firma .pluma-mano{stroke-dasharray:1 1.1;stroke-dashoffset:1.02}
+.js .firma .pluma-fin{opacity:0}
+.js .firma.visible .pluma-mano{animation:trazo var(--dur) cubic-bezier(.45,0,.3,1) var(--d) forwards}
+.js .firma.visible .pluma-fin{animation:pluma-fin .2s ease .82s forwards}   /* remata cualquier rincón */
+.pluma-r{--d:.05s;--dur:.32s}
+.pluma-y{--d:.34s;--dur:.28s}
+.pluma-g{--d:.58s;--dur:.3s}
+@keyframes pluma-fin{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .js .firma .pluma-mano,.js .firma .pluma-fin{animation:none !important}
+  .js .firma .pluma-fin{opacity:1}
+}
+
+footer{
+  background:var(--verde);
+  color:var(--marfil);
+  text-align:center;
+  padding:22px 24px calc(22px + env(safe-area-inset-bottom));
+}
+footer p{font-size:max(15px,calc(15 * var(--u)));margin:6px 0}
+
+/* ───────── APARICIÓN SUAVE AL HACER SCROLL ─────────
+   Solo se activa si hay JS (clase .js en <html>), así sin JS todo se ve. */
+
+.js .revelar{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .9s ease,transform .9s ease;
+}
+.js .revelar.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .js .revelar{opacity:1;transform:none;transition:none}
+}
+
+/* ───────── MÓVIL ───────── */
+
+@media (max-width:767px){
+  :root{--alto-nav:calc(50px + env(safe-area-inset-top, 0px))}
+
+  .navegacion{justify-content:flex-start}
+  .navegacion a{font-size:max(10px,calc(10 * var(--u)));letter-spacing:1px}
+  .navegacion a:first-child{margin-left:auto}
+  .navegacion a:last-child{margin-right:auto}
+
+  .historia-grid{grid-template-columns:1fr;gap:30px}
+  .historia img{height:360px}
+
+  .horarios-grid,
+  .info-grid,
+  .ubicaciones-grid{grid-template-columns:1fr;gap:20px}
+  .info-grid{gap:48px}
+
+  .historia{padding:65px 7% 0}
+  .lugar,
+  .informacion,
+  .horarios{padding:65px 7%}
+
+  .intro{padding-top:70px}
+
+  .final img{height:340px}
+}
+
+@media (min-width:768px){
+  .ubicacion img{height:auto;aspect-ratio:538/753}   /* lado a lado: las dos fotos con la misma proporción (la de la iglesia, entera) */
+}
+/* La iglesia, en vertical para que se vea entera (torre incluida) */
+.ubicacion img.foto-vertical{height:auto;aspect-ratio:538/753}
+.confeti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+
+/* ───────── RITMO VERTICAL ─────────
+   Un único espacio entre secciones, igual arriba y abajo: 110px en escritorio, 72px en móvil.
+   Va al final para mandar sobre los valores sueltos de cada sección. */
+:root{--espacio-seccion:clamp(72px,8cqw,110px)}
+/* Mismo aire en todas las secciones: etiqueta → título siempre a 20px,
+   el último elemento no suma margen y en móvil los mismos márgenes laterales */
+main .etiqueta{margin-top:20px;margin-bottom:20px}
+main p.etiqueta{font-size:max(11px,calc(11 * var(--u)))}   /* las reglas de párrafo de historia y lugares las agrandaban */
+:is(.intro,.nos-casamos,.horarios,.lugar,.informacion,.confirmacion,.final,.historia-cuerpo) > .etiqueta:first-child{margin-top:0}
+.confirmacion .plazo{margin-bottom:0}
+@media (max-width:767px){
+  .intro,.nos-casamos,.confirmacion,.final{padding-left:7%;padding-right:7%}
+}
+.intro,.nos-casamos,.horarios,.lugar,.informacion,.confirmacion,.final{
+  padding-top:var(--espacio-seccion);
+  padding-bottom:var(--espacio-seccion);
+}
+.historia{padding-top:var(--espacio-seccion)}   /* abajo 0: las figuras se apoyan en el borde */
+
+/* ───────── ORDENADOR: COLUMNA COMO UN IPAD ─────────
+   En pantallas grandes la web se ve en una columna de 834px (iPad en vertical), centrada.
+   Los tamaños que dependían del ancho de la ventana usan cqw: el ancho de esa columna
+   (en móvil, sin contenedor, cqw equivale a vw). */
+@media (min-width:1000px) and (pointer:fine){
+  html{background:#E4DED0}
+  body{max-width:834px;margin:0 auto;container-type:inline-size;box-shadow:0 0 70px rgba(29,29,27,.14)}
+  .navegacion{left:50%;right:auto;width:834px;transform:translateX(-50%)}
+}
+/* Pantallas grandes (2K y más): la columna, un poco más ancha */
+@media (min-width:2000px) and (pointer:fine){
+  body{max-width:960px}
+  .navegacion{width:960px}
+}
+</style>
+
+<script>
+document.documentElement.classList.add('js');
+// Al abrir o recargar se empieza siempre en la portada: sin #sección en la dirección
+// y sin que el navegador recupere la posición anterior
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+window.scrollTo(0, 0);
+</script>
+</head>
+
+<body>
+
+<nav class="navegacion" id="navegacion" aria-label="Secciones">
+  <a href="#historia">NUESTRA HISTORIA</a>
+  <a href="#dia">EL GRAN DÍA</a>
+  <a href="#lugar">LUGARES</a>
+  <a href="#confirmacion">ASISTENCIA</a>
+  <span class="nav-linea" aria-hidden="true"></span>
+</nav>
+
+<!-- PORTADA -->
+
+<header class="portada" id="inicio">
+
+  <div class="escena">
+
+  <img class="capa capa-fondo"
+       src="imagenes/portada-fondo.webp?v=3"
+       width="1200" height="1600"
+       alt=""
+       fetchpriority="high">
+
+  <div class="capa capa-velo" aria-hidden="true"></div>
+
+  <div class="capa capa-texto">
+    <p class="etiqueta entra" style="--retraso:.15s">NOS CASAMOS</p>
+    <h1 class="entra" style="--retraso:.3s">Rosa &amp; Guillermo</h1>
+    <div class="creditos-portada entra" style="--retraso:.6s">
+      <p>24 · 04 · 2027</p>
+      <p class="punto" aria-hidden="true">—</p>
+      <p>Córdoba, España</p>
+    </div>
+  </div>
+
+  <img class="capa capa-pareja"
+       src="imagenes/portada-pareja.webp?v=2"
+       width="1200" height="1600"
+       alt="Rosa y Guillermo, de espaldas, mirando el skyline de Shanghái de noche"
+       fetchpriority="high">
+
+  </div>
+
+  <a class="bajar entra" style="--retraso:1s" href="#bienvenida" aria-label="Bajar al contenido"></a>
+
+</header>
+
+<main>
+
+<!-- INTRODUCCIÓN -->
+
+<section class="intro" id="bienvenida">
+  <p class="etiqueta">UN DÍA PARA RECORDAR</p>
+  <h2 class="cursiva" id="titulo-intro">¡Por fin se acerca el momento!</h2>
+  <p class="revelar" id="subtitulo-intro">Nos hace muchísima ilusión compartir este día contigo.</p>
+
+  <!-- Cuenta atrás hasta la ceremonia -->
+  <div class="cuenta-atras revelar" aria-live="polite">
+    <div class="contadores" id="contadores">
+      <div class="contador">
+        <div class="contador-numero" id="dias-restantes">—</div>
+        <div class="contador-etiqueta" id="dias-etiqueta">días</div>
+      </div>
+    </div>
+    <p class="cuenta-fecha" id="cuenta-atras-titulo">24 · 04 · 2027</p>
+  </div>
+</section>
+
+
+<!-- NUESTRA HISTORIA -->
+
+<section class="historia" id="historia">
+  <div class="contenedor historia-grid">
+
+    <img class="revelar"
+         src="imagenes/historia.webp"
+         width="1100" height="826"
+         loading="lazy" decoding="async"
+         alt="Rosa y Guillermo">
+
+    <div class="historia-texto">
+      <svg class="dc-recorrido" id="dc-recorrido" aria-hidden="true">
+        <path class="dc-ruta" id="ruta-cordoba"/>
+        <path class="dc-ruta" id="ruta-valdepenas"/>
+      </svg>
+      <div class="historia-cuerpo">
+      <p class="etiqueta">NUESTRA HISTORIA</p>
+      <h2 class="cursiva">En un lugar de La Mancha...</h2>
+      <p class="cursiva revelar">
+        ... de cuyo nombre sí queremos acordarnos, dos caminos se cruzaron para convertirse en uno.
+      </p>
+      <p class="cursiva revelar">
+        <span class="marca" id="marca-cordoba">Córdoba</span>, Ciudad Real, <span class="marca" id="marca-valdepenas">Valdepeñas</span>, Barcelona... personas y momentos que han formado parte de nuestra historia y que nos han visto crecer.
+      </p>
+      <p class="cursiva revelar">
+        Doce años después seguimos eligiéndonos cada día, porque lo mejor de nuestra historia todavía está por llegar.
+      </p>
+      </div>
+
+      <!-- Córdoba y Valdepeñas: dos caminos que se cruzan para convertirse en uno -->
+      <figure class="dos-ciudades" role="img" aria-label="Los nombres de Córdoba y Valdepeñas se convierten en un trazo que dibuja los arcos de la Mezquita y un molino de La Mancha, que acaban unidos">
+        <svg viewBox="0 24 222 98" aria-hidden="true">
+          <g class="dc-ciudad dc-ciudad-mez">
+          <!-- huecos que se funden con la sección siguiente cuando se dibuja su parte -->
+          <path class="dc-hueco" data-tras="2" d="M28 72.25V58A14 14 0 0 1 56 58V72.25A16 16 0 0 0 28 72.25Z"/>
+          <path class="dc-hueco" data-tras="1" d="M26.5 119V89H30V86A13 13 0 1 1 54 86V89H57.5V119Z"/>
+          <path class="dc-hueco" data-tras="5" d="M64 72.25V58A14 14 0 0 1 92 58V72.25A16 16 0 0 0 64 72.25Z"/>
+          <path class="dc-hueco" data-tras="4" d="M62.5 119V89H66V86A13 13 0 1 1 90 86V89H93.5V119Z"/>
+          <path class="dc-hueco" data-tras="6" d="M18 86H30V89H26.5V114H28.5V119H19.5V114H21.5V89H18Z M54 86H66V89H62.5V114H64.5V119H55.5V114H57.5V89H54Z M90 86H102V89H98.5V114H100.5V119H91.5V114H93.5V89H90Z"/>
+          <path class="trazo dc-silueta" pathLength="1" d="M14 118H20V114H21.5V89H18V86H20V58H24A18 18 0 0 1 60 58A18 18 0 0 1 96 58H100V86H102V89H98.5V114H100V118H123"/>
+          <g class="dc-detalle dc-mezquita">
+            <path class="trazo" pathLength="1" d="M28 72.25V58A14 14 0 0 1 56 58V72.25"/>
+            <path class="trazo" pathLength="1" d="M30 86A13 13 0 1 1 54 86"/>
+            <path class="trazo" pathLength="1" d="M28 72.25A16 16 0 0 1 56 72.25"/>
+            <path class="trazo" pathLength="1" d="M64 72.25V58A14 14 0 0 1 92 58V72.25"/>
+            <path class="trazo" pathLength="1" d="M66 86A13 13 0 1 1 90 86"/>
+            <path class="trazo" pathLength="1" d="M64 72.25A16 16 0 0 1 92 72.25"/>
+            <path class="trazo" pathLength="1" d="M18 89V86H30V89Z M21.5 89V114M26.5 89V114 M19.5 118V114H28.5V118 M54 89V86H66V89Z M57.5 89V114M62.5 89V114 M55.5 118V114H64.5V118 M90 89V86H102V89Z M93.5 89V114M98.5 89V114 M91.5 118V114H100.5V118"/>
+          </g>
+          </g>
+          <g class="dc-ciudad dc-ciudad-mol">
+          <path class="dc-hueco" data-tras="7" d="M185.4 119L177.3 70.1L174.5 60.7H157.5L154.7 70.1L146.6 119Z"/>
+          <path class="trazo dc-silueta" pathLength="1" d="M208 118H186L178 70L175 60H157L154 70L146 118H115"/>
+          <g class="dc-detalle dc-molino">
+            <path class="trazo" pathLength="1" d="M160 118v-12a6 6 0 0 1 12 0v12"/>
+            <path class="trazo" pathLength="1" d="M163.5 84h5v6.5h-5z"/>
+            <g class="dc-aspas"><path class="trazo dc-aspa" pathLength="1" d="M171.66 58.93L190.04 40.54L196.05 46.55L177.67 64.94Z M169.18 62.82L172.36 59.64 M158.93 60.34L140.54 41.96L146.55 35.95L164.94 54.33Z M162.82 62.82L159.64 59.64 M160.34 73.07L141.96 91.46L135.95 85.45L154.33 67.06Z M162.82 69.18L159.64 72.36 M173.07 71.66L191.46 90.04L185.45 96.05L167.06 77.67Z M169.18 69.18L172.36 72.36"/></g>
+            <circle class="dc-buje" cx="166" cy="66" r="4.5"/>
+          </g>
+          </g>
+        </svg>
+      </figure>
+    </div>
+
+  </div>
+</section>
+
+<!-- NOS CASAMOS -->
+
+<section class="nos-casamos">
+  <p class="etiqueta">UNA NUEVA AVENTURA</p>
+  <h2 class="cursiva">¡Nos casamos!</h2>
+  <p class="revelar">
+    El próximo 24 de abril de 2027 queremos celebrar
+    uno de los días más importantes de nuestras vidas.
+  </p>
+  <p class="cursiva revelar">Guarda la fecha. ¡Te esperamos!</p>
+
+  <!-- El JS adapta destino y texto al dispositivo; sin JS va a Google Calendar -->
+  <div class="revelar">
+    <a class="boton" id="guarda-fecha" target="_blank" rel="noopener"
+       href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Boda%20de%20Rosa%20%26%20Guillermo&dates=20270424T114500/20270425T020000&ctz=Europe/Madrid&location=Real%20Iglesia%20Conventual%20de%20San%20Agust%C3%ADn%2C%20C%C3%B3rdoba&details=Ceremonia%2011%3A45%20h%20%C2%B7%20Banquete%2014%3A00%20h%20en%20Finca%20El%20Cercado%20%C2%B7%20Fiesta%2018%3A00%20h%0Ahttps%3A%2F%2Fguimuloml-svg.github.io%2Fboda-rosa-guillermo-2027%2F">
+      <svg class="boton-icono" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="16"/>
+        <path d="M3 10h18M8 3v4M16 3v4"/>
+      </svg>
+      <span id="gf-texto">Añadir al calendario</span>
+    </a>
+  </div>
+</section>
+
+<!-- EL GRAN DÍA -->
+
+<section class="horarios" id="dia">
+  <p class="etiqueta">24 DE ABRIL DE 2027</p>
+  <h2 class="cursiva">El gran día</h2>
+  <p class="revelar">Los momentos que compartiremos juntos.</p>
+
+  <svg class="camino" id="camino" aria-hidden="true">
+    <defs>
+      <!-- Huecos fijos alrededor de cada icono: el trazado se corta antes de llegar
+           y no depende de la animación de subida del icono -->
+      <mask id="camino-huecos" maskUnits="userSpaceOnUse">
+        <rect class="camino-lienzo" fill="#fff"/>
+        <g class="camino-agujeros"></g>
+      </mask>
+      <mask id="camino-mascara" maskUnits="userSpaceOnUse">
+        <path class="camino-mascara"/>
+        <g class="camino-agujeros"></g>
+      </mask>
+    </defs>
+    <path class="camino-trazo camino-base" mask="url(#camino-huecos)"/>
+    <path class="camino-trazo camino-recorrido" mask="url(#camino-mascara)"/>
+  </svg>
+
+  <div class="contenedor horarios-grid" id="horarios-grid">
+
+    <div class="horario revelar">
+      <div class="hito" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <circle cx="12" cy="19" r="7"/>
+            <circle cx="20" cy="19" r="7"/>
+            <path d="M10 9.5l2-2.5 2 2.5-2 2.5z"/>
+          </svg>
+      </div>
+      <h3>La ceremonia</h3>
+      <p class="cursiva hora">11:45 h</p>
+      <p>Nuestra unión en la Real Iglesia Conventual de San Agustín.</p>
+    </div>
+
+    <div class="horario revelar">
+      <div class="hito" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <g transform="translate(-1.3 0) rotate(12 11 16)">
+              <path d="M7.5 5h7v5a3.5 3.5 0 0 1-7 0z"/>
+              <path d="M11 13.5V24M8 24h6"/>
+            </g>
+            <g transform="translate(1.3 0) rotate(-12 21 16)">
+              <path d="M17.5 5h7v5a3.5 3.5 0 0 1-7 0z"/>
+              <path d="M21 13.5V24M18 24h6"/>
+            </g>
+            <path d="M16 .9v2M12.9 1.9l1 1.2M19.1 1.9l-1 1.2"/>
+          </svg>
+      </div>
+      <h3>El banquete</h3>
+      <p class="cursiva hora">14:00 h</p>
+      <p>Nos trasladamos a la Finca El Cercado.</p>
+    </div>
+
+    <div class="horario revelar">
+      <div class="hito" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <path d="M15 3v5"/>
+            <circle cx="15" cy="16.5" r="8.5"/>
+            <ellipse cx="15" cy="16.5" rx="3.6" ry="8.5"/>
+            <path d="M6.5 16.5h17M8 12h14M8 21h14"/>
+            <path d="M26 3.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>
+          </svg>
+      </div>
+      <h3>La fiesta</h3>
+      <p class="cursiva hora">18:00 h</p>
+      <p>Y cómo no... la parte más importante.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- LOS LUGARES -->
+
+<section class="lugar" id="lugar">
+  <p class="etiqueta">EL ESCENARIO DE NUESTRO DÍA</p>
+  <h2 class="cursiva">Dos lugares especiales</h2>
+  <p class="revelar">
+    Primero compartiremos nuestra ceremonia
+    y después continuaremos la celebración
+    en un lugar preparado para disfrutar.
+  </p>
+
+  <div class="contenedor ubicaciones-grid">
+
+    <article class="ubicacion revelar">
+      <img src="imagenes/iglesia-entera.webp?v=3" class="foto-vertical"
+           width="538" height="753"
+           loading="lazy" decoding="async"
+           alt="Real Iglesia Conventual de San Agustín">
+      <p class="etiqueta">LA CEREMONIA</p>
+      <h3 class="cursiva">Real Iglesia Conventual de San Agustín</h3>
+      <p>Córdoba, España</p>
+      <p>11:45 h</p>
+      <a class="boton" target="_blank" rel="noopener"
+         href="https://www.google.es/maps/place/Real+Iglesia+Conventual+de+San+Agust%C3%ADn/@37.8892188,-4.7745493,926m/data=!3m2!1e3!4b1!4m6!3m5!1s0xd6cdf791cbf02f5:0xc6e9973bc53096d0!8m2!3d37.8892146!4d-4.7719744!16s%2Fg%2F122h5px8">
+        <svg class="boton-icono icono-mapa" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/>
+          <circle cx="12" cy="10" r="2.3"/>
+        </svg>
+        <span>Cómo llegar</span>
+      </a>
+    </article>
+
+    <article class="ubicacion revelar">
+      <img src="imagenes/finca.webp?v=2"
+           width="1058" height="640"
+           loading="lazy" decoding="async"
+           alt="Finca El Cercado">
+      <p class="etiqueta">LA CELEBRACIÓN</p>
+      <h3 class="cursiva">Finca El Cercado</h3>
+      <p>Córdoba, España</p>
+      <p>A continuación de la ceremonia, sobre las 14:00 h</p>
+      <a class="boton" target="_blank" rel="noopener"
+         href="https://www.google.es/maps/place/Finca+del+Cercado/@37.8150152,-5.0768772,926m/data=!3m2!1e3!4b1!4m6!3m5!1s0xd12d500215a05d3:0xe3bddd8572f239d3!8m2!3d37.815011!4d-5.0743023!16s%2Fg%2F11xkhk11j6">
+        <svg class="boton-icono icono-mapa" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/>
+          <circle cx="12" cy="10" r="2.3"/>
+        </svg>
+        <span>Cómo llegar</span>
+      </a>
+    </article>
+
+  </div>
+</section>
+
+<!-- INFORMACIÓN ÚTIL -->
+
+<section class="informacion">
+  <p class="etiqueta">PARA QUE NO TE FALTE NADA</p>
+  <h2 class="cursiva">Información útil</h2>
+  <p class="revelar">Queremos que disfrutes de este día tanto como nosotros.</p>
+
+  <div class="contenedor info-grid">
+
+    <div class="info-item revelar">
+      <svg class="info-icono" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M21 21.5L8 14v20l13-7.5z"/>
+        <path d="M27 21.5L40 14v20l-13-7.5z"/>
+        <rect x="21" y="20" width="6" height="8" rx="1.5"/>
+        <path d="M13 19.5v9M35 19.5v9"/>
+      </svg>
+      <h3 class="cursiva">Vestimenta</h3>
+      <p>¡Saca los trapos de gala! Nos vestimos de etiqueta, pero prohibido ponerse serios.</p>
+    </div>
+
+    <div class="info-item revelar">
+      <svg class="info-icono" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="10" y="9" width="28" height="27" rx="4"/>
+        <path d="M10 25h28M14 15h20v6H14z"/>
+        <circle cx="16" cy="30.5" r="1.6"/>
+        <circle cx="32" cy="30.5" r="1.6"/>
+        <path d="M14 36v4M34 36v4M19 12h10"/>
+      </svg>
+      <h3 class="cursiva">Transporte</h3>
+      <p>Tendremos servicio de autobuses desde la iglesia hasta el convite, ida y vuelta. Puedes beber tranquilo.</p>
+    </div>
+
+    <div class="info-item revelar">
+      <svg class="info-icono" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 12v26"/>
+        <rect x="6" y="27" width="36" height="7"/>
+        <path d="M42 34v4"/>
+        <rect x="10" y="20.5" width="10" height="6.5" rx="2.5"/>
+        <path d="M22 27v-4.5a3 3 0 0 1 3-3h13a4 4 0 0 1 4 4V27"/>
+      </svg>
+      <h3 class="cursiva">Alojamiento</h3>
+      <p>Si vienes de fuera, queremos ayudarte a encontrar el mejor alojamiento en Córdoba. ¡Pregúntanos!</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONFIRMACIÓN -->
+
+<section class="confirmacion" id="confirmacion">
+  <p class="etiqueta">QUEREMOS CONTAR CONTIGO</p>
+  <h2 class="cursiva">¿Nos acompañas?</h2>
+  <p class="intro-form revelar">
+    Nos encantaría que vivieras con nosotros este día tan especial.
+    Solo tienes que rellenar este pequeño formulario.
+  </p>
+
+  <a class="boton boton-claro revelar" target="_blank" rel="noopener"
+     href="https://docs.google.com/forms/d/e/1FAIpQLSfBTdHtXv0CJwrYA1QGrUUe1qS0Kd0u_vnYxLuB5-_iOw7KJg/viewform">
+    <svg class="boton-icono icono-sobre" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="5.5" width="18" height="13"/>
+      <path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>
+    </svg>
+    <span>Confirma aquí</span>
+  </a>
+
+  <p class="cursiva plazo revelar">
+    Por favor, confirma tu asistencia<br>
+    antes del 3 de abril de 2027.
+  </p>
+</section>
+
+<!-- DESPEDIDA -->
+
+<section class="final">
+  <p class="etiqueta">CON TODO NUESTRO CARIÑO</p>
+
+  <img class="revelar"
+       src="imagenes/despedida.webp?v=2"
+       width="900" height="1200"
+       decoding="async"
+       alt="Rosa y Guillermo frente a una cascada en Islandia">
+
+  <h2 class="cursiva">Estamos deseando compartirlo contigo</h2>
+  <p class="revelar">Gracias por formar parte de nuestra historia.</p>
+  <p class="cursiva revelar">Con mucho amor,</p>
+  <p class="firma revelar" aria-label="R &amp; G">
+    <svg viewBox="0 0 200 80" aria-hidden="true">
+      <defs>
+        <!-- La "pluma": un trazo grueso que recorre cada letra en orden de escritura y la va descubriendo -->
+        <mask id="mascara-firma" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="80">
+          <path class="pluma-mano pluma-r" pathLength="1" d="M30 19V60 M26 21H41C56 21 56 41 41 41H31 M39 40L59 60"/>
+          <path class="pluma-mano pluma-y" pathLength="1" d="M119 60C104 48 88 38 90 28C92 18 106 19 105 29C104 38 86 41 84 50C82 60 96 62 104 56C111 51 115 45 120 38 M104 43H121"/>
+          <path class="pluma-mano pluma-g" pathLength="1" d="M174 27C168 19 158 18 151 20C140 24 136 34 137 41C138 53 147 60 157 60C165 60 171 57 173 53V43 M163 42H180"/>
+          <rect class="pluma-fin" width="200" height="80" fill="#fff"/>
+        </mask>
+      </defs>
+      <g mask="url(#mascara-firma)">
+        <text class="pluma" x="22" y="58">R</text>
+        <text class="pluma" x="78" y="58">&amp;</text>
+        <text class="pluma" x="135" y="58">G</text>
+      </g>
+    </svg>
+  </p>
+</section>
+
+</main>
+
+<!-- PIE DE PÁGINA -->
+
+<footer>
+  <p class="cursiva">El amor se celebra mejor juntos.</p>
+  <p class="etiqueta">ROSA &amp; GUILLERMO · 24.04.2027</p>
+</footer>
+
+<script>
+(() => {
+  const reducirMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Parallax de la portada: solo escribe una variable CSS por frame */
+  const portada = document.getElementById('inicio');
+  const nav = document.getElementById('navegacion');
+  let pendiente = false;
+
+  /* Menú: subraya la última sección del menú cuyo inicio ya ha pasado del 35 % de la pantalla.
+     Se mantiene hasta que llega la siguiente, también en los bloques intermedios sin enlace
+     (¡Nos casamos!, información…), para que el subrayado no desaparezca a medio camino. */
+  const enlacesNav = [...nav.querySelectorAll('a[href^="#"]')];
+  const seccionesNav = enlacesNav.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function actualizarNav() {
+    const umbral = innerHeight * 0.35;
+    let actual = null;
+    for (const sec of seccionesNav) { if (sec.getBoundingClientRect().top <= umbral) actual = sec; }
+    enlacesNav.forEach((a) => a.classList.toggle('activo', !!actual && a.getAttribute('href') === `#${actual.id}`));
+    moverLineaNav();
+  }
+  const lineaNav = nav.querySelector('.nav-linea');
+  let enlaceHover = null;
+  function moverLineaNav() {
+    const a = enlaceHover || nav.querySelector('a.activo');
+    if (!a) { lineaNav.style.opacity = 0; return; }
+    const y = a.offsetTop + a.offsetHeight - 7;
+    const oculta = lineaNav.style.opacity !== '1';
+    // Si estaba oculta aparece ya en su sitio; si no, se desliza desde el enlace anterior
+    if (oculta) lineaNav.style.transition = 'opacity .3s ease';
+    lineaNav.style.transform = `translate(${a.offsetLeft}px, ${y}px) scaleX(${a.offsetWidth})`;
+    if (oculta) { lineaNav.offsetWidth; lineaNav.style.transition = ''; }
+    lineaNav.style.opacity = 1;
+  }
+  enlacesNav.forEach((a) => {
+    a.addEventListener('mouseenter', () => { enlaceHover = a; moverLineaNav(); });
+    a.addEventListener('focus', () => { enlaceHover = a; moverLineaNav(); });
+    a.addEventListener('blur', () => { enlaceHover = null; moverLineaNav(); });
+  });
+  nav.addEventListener('mouseleave', () => { enlaceHover = null; moverLineaNav(); });
+  window.addEventListener('resize', moverLineaNav);
+  if (document.fonts) document.fonts.ready.then(moverLineaNav);
+
+
+  /* En móvil la portada cubre siempre la pantalla entera: algunos navegadores (Safari con
+     barras flotantes, navegadores dentro de apps) dejan ver por debajo un trozo de lo siguiente */
+  function ajustarAltoPortada() {
+    if (!matchMedia('(pointer:coarse)').matches) return portada.style.removeProperty('min-height');
+    const vertical = innerHeight >= innerWidth;
+    const pantalla = vertical ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+    // solo si la ventana ocupa (casi) toda la pantalla: en iPad en pantalla dividida no
+    if (pantalla < innerHeight * 1.4) portada.style.minHeight = `${Math.max(620, pantalla)}px`;
+  }
+  ajustarAltoPortada();
+  addEventListener('resize', ajustarAltoPortada);
+
+
+  function actualizarScroll() {
+    const alto = portada.offsetHeight;
+    const progreso = Math.min(1, Math.max(0, scrollY / alto));
+    if (!reducirMovimiento) portada.style.setProperty('--p', progreso.toFixed(4));
+    const finPortada = alto - nav.offsetHeight;
+    const verde = Math.min(1, Math.max(0, (scrollY - (finPortada - 160)) / 160));
+    nav.style.setProperty('--nav', verde.toFixed(3));
+    nav.classList.toggle('solida', verde >= 1);
+    pendiente = false;
+  }
+
+  /* Recorrido del gran día: camino de lado a lado que pasa por cada hito */
+  const seccionDia = document.getElementById('dia');
+  const rejilla = document.getElementById('horarios-grid');
+  const momentos = [...rejilla.querySelectorAll('.horario')];
+  const camino = document.getElementById('camino');
+  const trazosCamino = camino.querySelectorAll('.camino-trazo');
+  const mascaraCamino = camino.querySelector('.camino-mascara');
+  const enColumna = matchMedia('(max-width: 767px)');
+  let longitudTotal = 1;
+  let longitudHitos = [];   // longitud del camino hasta cada hito
+  let muestras = [];        // [{l, y}] para saber hasta dónde dibujar según el scroll (móvil)
+
+  // Sumamos offsets hasta la sección: ignoran las transformaciones de las animaciones
+  // (y un elemento transformado puede hacer de offsetParent mientras aparece)
+  function posicionEnSeccion(el) {
+    let x = 0, y = 0;
+    for (let n = el; n && n !== seccionDia; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
+    return { x, y };
+  }
+
+  function construirCamino() {
+    const ancho = seccionDia.clientWidth;
+    const alto = seccionDia.offsetHeight;
+    camino.setAttribute('viewBox', `0 0 ${ancho} ${alto}`);
+
+    const centros = momentos.map((m) => {
+      const h = m.querySelector('.hito');
+      const p = posicionEnSeccion(h);
+      return { x: p.x + h.offsetWidth / 2, y: p.y + h.offsetHeight / 2 };
+    });
+
+    let d;
+    const parciales = [];   // el camino hasta cada hito, para medir su posición
+    if (enColumna.matches) {
+      // Móvil: entra por la izquierda, y entre hito e hito sale hacia un lado,
+      // baja por el margen y vuelve a entrar; al final sale por el borde contrario.
+      const margen = 36, curva = 24;
+      d = `M${margen} ${centros[0].y} L${centros[0].x} ${centros[0].y}`;
+      parciales.push(d);
+      for (let i = 0; i < centros.length - 1; i++) {
+        const a = centros[i], b = centros[i + 1];
+        const dir = i % 2 === 0 ? 1 : -1;
+        const xl = dir > 0 ? ancho - margen : margen;
+        d += ` L${xl - dir * curva} ${a.y} Q${xl} ${a.y} ${xl} ${a.y + curva}`
+           + ` L${xl} ${b.y - curva} Q${xl} ${b.y} ${xl - dir * curva} ${b.y} L${b.x} ${b.y}`;
+        parciales.push(d);
+      }
+      const ultimo = centros[centros.length - 1];
+      const dirFinal = (centros.length - 1) % 2 === 0 ? 1 : -1;
+      d += ` L${dirFinal > 0 ? ancho - margen : margen} ${ultimo.y}`;
+    } else {
+      // Escritorio: de borde a borde con ondas suaves entre cada par de hitos
+      const y0 = centros[0].y, ola = 18;
+      // entra y sale por los bordes de la sección
+      const inicio = 0, fin = ancho;
+      const xs = [inicio, ...centros.map((c) => c.x), fin];
+      d = `M${inicio} ${y0}`;
+      for (let i = 1; i < xs.length; i++) {
+        const x0 = xs[i - 1], x1 = xs[i], dx = x1 - x0;
+        const y = y0 + (i % 2 ? -ola : ola);
+        d += ` C${x0 + dx / 3} ${y} ${x1 - dx / 3} ${y} ${x1} ${y0}`;
+        if (i <= centros.length) parciales.push(d);
+      }
+    }
+
+    // huecos del trazado alrededor de cada icono (posición final, sin la animación de subida)
+    // en escritorio, ceñido al dibujo del icono; en móvil, algo más holgado
+    const radioHueco = enColumna.matches
+      ? momentos[0].querySelector('.hito').offsetWidth / 2 + 12
+      : parseFloat(getComputedStyle(momentos[0].querySelector('.hito svg')).width) / 2 + 10;   // sin la escala de apagado
+    camino.querySelectorAll('mask').forEach((m) => {
+      ['x', 'y'].forEach((k) => m.setAttribute(k, 0));
+      m.setAttribute('width', ancho); m.setAttribute('height', alto);
+    });
+    const lienzo = camino.querySelector('.camino-lienzo');
+    lienzo.setAttribute('width', ancho); lienzo.setAttribute('height', alto);
+    const circulos = centros.map((c) => `<circle cx="${c.x}" cy="${c.y}" r="${radioHueco}" fill="#000"/>`).join('');
+    camino.querySelectorAll('.camino-agujeros').forEach((g) => { g.innerHTML = circulos; });
+
+    trazosCamino.forEach((t) => t.setAttribute('d', d));
+    mascaraCamino.setAttribute('d', d);
+    longitudTotal = trazosCamino[0].getTotalLength();
+    mascaraCamino.style.strokeDasharray = `${longitudTotal} ${longitudTotal}`;
+
+    const medidor = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    camino.appendChild(medidor);
+    longitudHitos = parciales.map((pd) => { medidor.setAttribute('d', pd); return medidor.getTotalLength(); });
+    medidor.remove();
+
+    muestras = [];
+    for (let i = 0; i <= 300; i++) {
+      const l = (longitudTotal * i) / 300;
+      muestras.push({ l, y: trazosCamino[0].getPointAtLength(l).y });
+    }
+    actualizarRecorrido();
+  }
+
+  function pintarRecorrido(longitud) {
+    mascaraCamino.style.strokeDashoffset = longitudTotal - longitud;
+    momentos.forEach((m, i) => m.classList.toggle('encendido', longitud >= longitudHitos[i] - 1));
+  }
+
+  function actualizarRecorrido() {
+    if (!muestras.length) return;
+    if (reducirMovimiento) return pintarRecorrido(longitudTotal);
+    const vh = innerHeight;
+    const caja = seccionDia.getBoundingClientRect();
+    if (enColumna.matches) {
+      // móvil: se dibuja hasta la altura del 70 % de la pantalla
+      const objetivo = vh * 0.7 - caja.top;
+      let longitud = 0;
+      for (const m of muestras) { if (m.y <= objetivo) longitud = m.l; else break; }
+      pintarRecorrido(longitud);
+    } else {
+      // escritorio: avanza mientras el camino sube del 90 % al 50 % de la pantalla
+      const yCamino = caja.top + muestras[0].y;
+      const avance = Math.min(1, Math.max(0, (vh * 0.9 - yCamino) / (vh * 0.4)));
+      pintarRecorrido(longitudTotal * avance);
+    }
+  }
+
+  construirCamino();
+  addEventListener('resize', construirCamino);
+  document.fonts && document.fonts.ready.then(construirCamino);
+
+  function alHacerScroll() {
+    actualizarScroll();
+    actualizarRecorrido();
+    actualizarNav();
+  }
+
+  addEventListener('scroll', () => {
+    if (!pendiente) { pendiente = true; requestAnimationFrame(alHacerScroll); }
+  }, { passive: true });
+  addEventListener('resize', alHacerScroll);
+  alHacerScroll();
+
+  /* Entrada de la portada: espera a que fondo y pareja estén decodificados
+     (para que el zoom no empiece sobre negro), con un tope por si tarda */
+  const imagenesPortada = [...portada.querySelectorAll('img')].map((img) =>
+    img.decode ? img.decode().catch(() => {}) : Promise.resolve());
+  Promise.race([
+    Promise.all(imagenesPortada),
+    new Promise((r) => setTimeout(r, 2500)),
+  ]).then(() => portada.classList.add('lista'));
+
+  /* Nuestra historia: se marcan Córdoba y Valdepeñas, de cada marca sale un trazo que vuela
+     hasta su dibujo, se dibujan las siluetas y los dos caminos se unen en el corazón */
+  const historiaTexto = document.querySelector('.historia-texto');
+  const figuraCiudades = document.querySelector('.dos-ciudades svg');
+  const marcaCordoba = document.getElementById('marca-cordoba');
+  const marcaValdepenas = document.getElementById('marca-valdepenas');
+  const rutaCordoba = document.getElementById('ruta-cordoba');
+  const rutaValdepenas = document.getElementById('ruta-valdepenas');
+
+  const TROZO_VUELO = 80;
+  // Siluetas de la figura (mismas coordenadas que su SVG); el JS las pasa a px de la capa del recorrido
+  const SILUETA_MEZQUITA = 'M14 118H20V114H21.5V89H18V86H20V58H24A18 18 0 0 1 60 58A18 18 0 0 1 96 58H100V86H102V89H98.5V114H100V118H123';
+  const SILUETA_MOLINO = 'M208 118H186L178 70L175 60H157L154 70L146 118H115';
+  const n = (v) => v.toFixed(1);
+  function aPx(d, X, Y, s) {
+    const t = d.match(/[A-Za-z]|-?[\d.]+/g);
+    let i = 0, cmd = '', x = 0, y = 0, out = '';
+    const num = () => parseFloat(t[i++]);
+    while (i < t.length) {
+      if (/[A-Za-z]/.test(t[i])) cmd = t[i++];
+      if (cmd === 'M' || cmd === 'L') { x = num(); y = num(); }
+      else if (cmd === 'H') x = num();
+      else if (cmd === 'V') y = num();
+      else if (cmd === 'A') {
+        const rx = num(), ry = num(), rot = num(), la = num(), sw = num(); x = num(); y = num();
+        out += ` A${n(rx * s)} ${n(ry * s)} ${rot} ${la} ${sw} ${n(X(x))} ${n(Y(y))}`;
+        continue;
+      }
+      out += ` L${n(X(x))} ${n(Y(y))}`;
+    }
+    return out;
+  }
+  // Une los tramos y guarda dónde acaba cada uno (en px a lo largo del trazo)
+  function montarRuta(el, marca, vuelo, silueta) {
+    el.setAttribute('d', marca); el.marca = el.getTotalLength();
+    el.setAttribute('d', marca + vuelo); el.vuelo = el.getTotalLength() - el.marca;
+    el.setAttribute('d', marca + vuelo + silueta); el.total = el.getTotalLength();
+  }
+  // Muestra solo el tramo [desde, hasta] del trazo
+  function pintarRuta(el, desde, hasta) {
+    const largo = Math.max(0, hasta - desde);
+    el.style.strokeDasharray = `${largo.toFixed(1)} ${(el.total * 2).toFixed(0)}`;
+    el.style.strokeDashoffset = (-desde).toFixed(1);
+    el.style.opacity = largo < .5 ? 0 : 1;
+  }
+
+  function construirRecorridoHistoria() {
+    if (!historiaTexto || !figuraCiudades) return;
+    const base = historiaTexto.getBoundingClientRect();
+    const rel = (r) => ({
+      l: r.left - base.left, r: r.right - base.left,
+      t: r.top - base.top, b: r.bottom - base.top,
+      w: r.width, h: r.height,
+    });
+    const fig = rel(figuraCiudades.getBoundingClientRect());
+    // El párrafo de las marcas aparece subiendo: se mide donde quedará, sin su desplazamiento
+    const tParrafo = getComputedStyle(marcaCordoba.closest('p')).transform;
+    const subida = tParrafo && tParrafo !== 'none' ? new DOMMatrixReadOnly(tParrafo).m42 : 0;
+    const relMarca = (el) => { const m = rel(el.getBoundingClientRect()); m.t -= subida; m.b -= subida; return m; };
+    const s = fig.w / 222;
+    const grosor = parseFloat(getComputedStyle(historiaTexto).getPropertyValue('--grosor-trazo')) || 1.4;
+    figuraCiudades.style.setProperty('--grosor-figura', (grosor / s).toFixed(3));
+    const X = (x) => fig.l + x * s, Y = (y) => fig.t + (y - 24) * s;
+
+    // Córdoba: círculo a mano alzada; da algo más de una vuelta y acaba bajando por la izquierda,
+    // así el vuelo sale en esa misma dirección, sin esquina (también en móvil, con poco margen)
+    const c = relMarca(marcaCordoba);
+    const cx = c.l + c.w / 2, cy = c.t + c.h / 2, rx = c.w / 2 + 9, ry = c.h / 2 + 4;
+    const finC = [cx - rx * 1.13, cy + ry * .25];
+    const llegaC = [cx - rx * 1.17, cy - ry * .5];   // último punto de control: baja casi en vertical
+    const marcaC =
+      `M${n(cx + rx * .35)} ${n(cy - ry * 1.02)}` +
+      ` C${n(cx - rx * .3)} ${n(cy - ry * 1.15)} ${n(cx - rx * 1.05)} ${n(cy - ry * .7)} ${n(cx - rx)} ${n(cy)}` +
+      ` C${n(cx - rx * .95)} ${n(cy + ry * .85)} ${n(cx - rx * .2)} ${n(cy + ry * 1.05)} ${n(cx + rx * .3)} ${n(cy + ry)}` +
+      ` C${n(cx + rx * .95)} ${n(cy + ry * .9)} ${n(cx + rx * 1.08)} ${n(cy - ry * .2)} ${n(cx + rx * .8)} ${n(cy - ry * .7)}` +
+      // la segunda pasada va algo más abierta que la primera, como al cerrar un círculo a mano
+      ` C${n(cx + rx * .5)} ${n(cy - ry * 1.45)} ${n(cx - rx * .1)} ${n(cy - ry * 1.55)} ${n(cx - rx * .6)} ${n(cy - ry * 1.38)}` +
+      ` C${n(cx - rx * .98)} ${n(cy - ry * 1.22)} ${n(llegaC[0])} ${n(llegaC[1])} ${n(finC[0])} ${n(finC[1])}`;
+
+    // Valdepeñas: subrayado ondulado; al final se curva hacia abajo para que el vuelo salga sin esquina
+    const v = relMarca(marcaValdepenas);
+    const yS = v.b - v.h * .1;
+    const llegaV = [v.r + 9, yS - 1.5];   // último punto de control del subrayado
+    const finV = [v.r + 14, yS + 3];
+    const marcaV =
+      `M${n(v.l - 4)} ${n(yS + 1)}` +
+      ` C${n(v.l + v.w * .3)} ${n(yS - 3)} ${n(v.l + v.w * .62)} ${n(yS + 3)} ${n(v.r)} ${n(yS - 1)}` +
+      ` C${n(v.r + 4)} ${n(yS - 2)} ${n(llegaV[0])} ${n(llegaV[1])} ${n(finV[0])} ${n(finV[1])}`;
+
+    // Vuelos: curvas amplias desde el final de cada marca hasta el inicio de cada silueta
+    // Aterrizan en los bordes de la pantalla y llegan a cada figura recorriendo el suelo
+    const marco = document.querySelector('main').getBoundingClientRect();   // en ordenador, la columna
+    const bordeIzq = marco.left - base.left, bordeDer = marco.right - base.left;
+    const llegadaC = [bordeIzq, Y(118)], llegadaV = [bordeDer, Y(118)];
+    // Los puntos de control no salen de la pantalla (en móvil el margen es estrecho)
+    const minX = bordeIzq + 14, maxX = bordeDer - 14;
+    const cl = (x) => Math.min(Math.max(x, minX), maxX);
+    const altoC = llegadaC[1] - finC[1];
+    // Sale en la misma dirección en la que acaba el círculo: la curva es redonda, sin esquina
+    const dirC = [finC[0] - llegaC[0], finC[1] - llegaC[1]];
+    const largoDir = Math.hypot(dirC[0], dirC[1]) || 1;
+    const kC = Math.min(70 / largoDir, dirC[0] < 0 ? (finC[0] - minX) / -dirC[0] : Infinity);
+    const salidaC = [finC[0] + dirC[0] * kC, finC[1] + dirC[1] * kC];
+    const vueloC = ` C${n(salidaC[0])} ${n(salidaC[1])} ${n(cl(llegadaC[0] - 70))} ${n(llegadaC[1] - altoC * .45)} ${n(llegadaC[0])} ${n(llegadaC[1])}`;
+    const altoV = llegadaV[1] - finV[1];
+    const dirV = [finV[0] - llegaV[0], finV[1] - llegaV[1]];
+    const largoV = Math.hypot(dirV[0], dirV[1]) || 1;
+    const kV = Math.min(90 / largoV, dirV[0] > 0 ? Math.max(0, maxX - finV[0]) / dirV[0] : Infinity);
+    const salidaV = [finV[0] + dirV[0] * kV, finV[1] + dirV[1] * kV];
+    const vueloV = ` C${n(salidaV[0])} ${n(salidaV[1])} ${n(cl(llegadaV[0] + 60))} ${n(llegadaV[1] - altoV * .5)} ${n(llegadaV[0])} ${n(llegadaV[1])}`;
+
+    montarRuta(rutaCordoba, marcaC, vueloC, aPx(SILUETA_MEZQUITA, X, Y, s));
+    montarRuta(rutaValdepenas, marcaV, vueloV, aPx(SILUETA_MOLINO, X, Y, s));
+    if (marcasListas) actualizarHistoria();
+  }
+
+  /* Scroll de la historia: vuelo → siluetas → detalles → aspas, reversible al subir */
+  const figuraDos = document.querySelector('.dos-ciudades');
+  const limitar = (v) => Math.min(1, Math.max(0, v));
+  const tramo = (p, desde, hasta) => limitar((p - desde) / (hasta - desde));
+  const detalles = figuraDos ? [...figuraDos.querySelectorAll('.dc-detalle .trazo')] : [];
+  const huecos = figuraDos ? [...figuraDos.querySelectorAll('.dc-hueco')] : [];
+  const buje = figuraDos && figuraDos.querySelector('.dc-buje');
+  const aspas = figuraDos && figuraDos.querySelector('.dc-aspas');
+  let marcasListas = false, pendienteHistoria = false;
+
+  function actualizarHistoria() {
+    pendienteHistoria = false;
+    if (!figuraDos || reducirMovimiento || !marcasListas) return;
+    const r = figuraDos.getBoundingClientRect();
+    const vh = window.innerHeight;
+    // Todo va por la línea de Córdoba y Valdepeñas, para no distraer al empezar a leer:
+    // las marcas se trazan cuando la línea ya está bien dentro (del 68% al 56% de la pantalla)
+    // y, en cuanto acaban, el trazo vuela hasta las figuras (del 56% al 22%), sin pausa.
+    const lineaMarcas = marcaCordoba.getBoundingClientRect().top;
+    const pm = limitar((vh * .68 - lineaMarcas) / (vh * .12));
+    const p = limitar((vh * .56 - lineaMarcas) / (vh * .34));
+    // Un solo trazo por ciudad: la cola deja la palabra, la cabeza vuela y dibuja la silueta
+    const suave = (x) => x * x * (3 - 2 * x);
+    [[rutaCordoba, tramo(p, 0, .7), tramo(pm, 0, .65)],
+     [rutaValdepenas, tramo(p, .05, .75), tramo(pm, .35, 1)]].forEach(([r, v, dibujo]) => {
+      if (v <= 0) { pintarRuta(r, 0, r.marca * suave(dibujo)); return; }
+      // 1º la marca se deshace desde su inicio hasta quedar en un trozo; 2º ese trozo vuela y dibuja la silueta
+      const trozo = Math.min(TROZO_VUELO, r.marca);
+      const deshacer = r.marca - trozo;
+      const d = suave(v) * (deshacer + r.total - r.marca);
+      let cola, cabeza;
+      if (d <= deshacer) { cola = d; cabeza = r.marca; }
+      else { cabeza = r.marca + (d - deshacer); cola = Math.min(cabeza - trozo, r.marca + r.vuelo); }
+      pintarRuta(r, cola, cabeza);
+    });
+
+    // Aterrizaje: siluetas, después los detalles, el buje y las aspas
+    const det = tramo(p, .6, .98), fin = tramo(p, .86, 1);
+    // Los detalles se dibujan uno detrás de otro (arcos de la mezquita, después la puerta
+    // y la ventana del molino), cada uno solapado con el siguiente para que fluya
+    const dibujado = detalles.map((el, i) => {
+      const inicio = (i / detalles.length) * .65;
+      const d = tramo(det, inicio, inicio + .35);
+      el.style.strokeDashoffset = (1.02 * (1 - d)).toFixed(3);
+      return d;
+    });
+    // Cada hueco (arcos, cuerpo del molino) pasa a blanco, con su transición, al dibujarse su parte
+    huecos.forEach((h) => h.classList.toggle('visible', dibujado[h.dataset.tras] >= .95));
+    // El relleno de las aspas (tapa la torre) solo aparece cuando se dibujan
+    const iAspa = detalles.findIndex((el) => el.classList.contains('dc-aspa'));
+    if (aspas) aspas.style.setProperty('--relleno-aspas', limitar((iAspa < 0 ? det : dibujado[iAspa]) * 3).toFixed(2));
+    if (buje) { buje.style.opacity = fin; buje.style.transform = `scale(${fin})`; }
+    // Las aspas giran siempre al ritmo del scroll, sin pararse: el ángulo depende solo de
+    // cuánto ha subido el molino desde que entra por abajo
+    if (aspas) aspas.style.transform = `rotate(${(Math.max(0, vh - r.top) * .3).toFixed(1)}deg)`;
+  }
+  window.addEventListener('scroll', () => {
+    if (!pendienteHistoria) { pendienteHistoria = true; requestAnimationFrame(actualizarHistoria); }
+  }, { passive: true });
+
+  if (historiaTexto) {
+    construirRecorridoHistoria();
+    window.addEventListener('resize', construirRecorridoHistoria);
+    if (document.fonts) document.fonts.ready.then(construirRecorridoHistoria);
+    if (reducirMovimiento || !('IntersectionObserver' in window)) {
+      historiaTexto.classList.add('dibujado', 'aterrizado');
+      [rutaCordoba, rutaValdepenas].forEach((r) => pintarRuta(r, 0, r.marca));
+    } else {
+      // Todo va con el scroll desde el principio: marcas, vuelo y figuras (y se deshace al subir)
+      historiaTexto.classList.add('dibujado', 'ruta-activa', 'marcado');
+      marcasListas = true;
+      actualizarHistoria();
+    }
+  }
+
+  /* Aparición suave de los bloques al entrar en pantalla */
+  const bloques = document.querySelectorAll('.revelar');
+  if ('IntersectionObserver' in window) {
+    const observador = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observador.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    bloques.forEach((b) => observador.observe(b));
+  } else {
+    bloques.forEach((b) => b.classList.add('visible'));
+  }
+
+  /* Botón "guarda la fecha" según el dispositivo */
+  const botonFecha = document.getElementById('guarda-fecha');
+  const textoFecha = document.getElementById('gf-texto');
+  const ua = navigator.userAgent;
+  const esIOS = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); // iPadOS se presenta como Mac
+  const esApple = esIOS || /Macintosh/.test(ua);
+  const esWindows = /Windows/.test(ua) && !/Android/.test(ua);
+
+  let nombre = 'Google Calendar';
+  if (esApple) nombre = 'Apple Calendar';
+  else if (esWindows) nombre = 'Outlook';
+
+  if (nombre !== 'Google Calendar') {
+    // El .ics lo abre directamente Calendario (Apple) u Outlook
+    botonFecha.href = 'boda-rosa-guillermo.ics';
+    botonFecha.removeAttribute('target');
+  }
+  botonFecha.setAttribute('aria-label', `Añadir la boda al calendario (${nombre})`);
+
+  botonFecha.addEventListener('click', () => {
+    botonFecha.classList.add('anadido');
+    textoFecha.textContent = '¡Fecha guardada!';
+  });
+
+  /* Cuenta atrás: días hasta la ceremonia (24/04/2027, 11:45 hora de Madrid) */
+  const CEREMONIA = new Date('2027-04-24T11:45:00+02:00');
+  const DIA = 86400000;
+  // Para probar en local: ?simular=dia (24/04/2027 a las 9:00) o ?simular=despues (25/04/2027)
+  const simular = location.hostname === 'localhost' && new URLSearchParams(location.search).get('simular');
+  const ahora = () => simular === 'dia' ? new Date(2027, 3, 24, 9).getTime()
+    : simular === 'despues' ? new Date(2027, 3, 25, 12).getTime() : Date.now();
+
+  function quedaHastaLaBoda() {
+    const ms = CEREMONIA - ahora();
+    const hoy = new Date(ahora()); hoy.setHours(0, 0, 0, 0);
+    return { ms, dias: Math.round((new Date(2027, 3, 24) - hoy) / DIA) };   // días naturales
+  }
+
+  const numeroDias = document.getElementById('dias-restantes');
+  const etiquetaDias = document.getElementById('dias-etiqueta');
+  const contadores = document.getElementById('contadores');
+  const fechaCuenta = document.getElementById('cuenta-atras-titulo');
+  let contadorAnimado = reducirMovimiento || !('IntersectionObserver' in window);
+
+  // El número sube desde 0 la primera vez que aparecen en pantalla
+  function animarContador({ dias }) {
+    const duracion = 1800;
+    const inicio = performance.now();
+    function paso(ahora) {
+      const t = Math.min(1, (ahora - inicio) / duracion);
+      const suave = 1 - Math.pow(1 - t, 4);           // arranca rápido y frena al final
+      numeroDias.textContent = Math.round(dias * suave);
+      if (t < 1) requestAnimationFrame(paso);
+    }
+    requestAnimationFrame(paso);
+  }
+
+  if (!contadorAnimado) {
+    const observadorContador = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      observadorContador.disconnect();
+      contadorAnimado = true;
+      const queda = quedaHastaLaBoda();
+      if (queda.ms > 0) animarContador(queda);
+    }, { threshold: 0.6 });
+    observadorContador.observe(contadores);
+  }
+
+  function actualizarCuentaAtras() {
+    const queda = quedaHastaLaBoda();
+    if (queda.ms > 0 && queda.dias > 0) {   // el mismo día ya no hay cuenta: sale el mensaje desde las 00:00
+      numeroDias.textContent = contadorAnimado ? queda.dias : 0;
+      etiquetaDias.textContent = queda.dias === 1 ? 'día' : 'días';
+      return;
+    }
+    // Es el día (o ya pasó): cambia el título de arriba y desaparece la cuenta atrás
+    const hoy = new Date(ahora()).toDateString() === new Date(2027, 3, 24).toDateString();
+    document.getElementById('titulo-intro').textContent = hoy ? '¡Hoy es el gran día!' : '¡Gracias por acompañarnos!';
+    document.getElementById('subtitulo-intro').textContent = hoy
+      ? 'Nos hace muchísima ilusión compartirlo contigo.'
+      : 'Fue un día inolvidable y formaste parte de él.';
+    document.querySelector('.cuenta-atras').style.display = 'none';
+  }
+
+  actualizarCuentaAtras();
+  setInterval(actualizarCuentaAtras, 60 * 1000);
+
+  /* Confeti con los colores de la web el día de la boda, al llegar a la cuenta atrás.
+     VISTA_PREVIA = true lo enseña siempre (para verlo); ponlo a false antes de publicar.
+     También se puede forzar añadiendo ?confeti a la dirección. */
+  const VISTA_PREVIA = false;
+  const esElDia = new Date(ahora()).toDateString() === new Date(2027, 3, 24).toDateString();
+  const quiereConfeti = VISTA_PREVIA || esElDia || new URLSearchParams(location.search).has('confeti');
+
+  function lanzarConfeti() {
+    const lienzo = document.createElement('canvas');
+    lienzo.className = 'confeti';
+    lienzo.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(lienzo);
+    const ctx = lienzo.getContext('2d');
+    const ppp = Math.min(window.devicePixelRatio || 1, 2);
+    const ajustar = () => {
+      lienzo.width = innerWidth * ppp; lienzo.height = innerHeight * ppp;
+      ctx.setTransform(ppp, 0, 0, ppp, 0, 0);
+    };
+    ajustar();
+    window.addEventListener('resize', ajustar);
+
+    const colores = ['#3D503F', '#777B5D', '#D9CFB9', '#A3A98A', '#5E7360', '#C9BC9C'];
+    const azar = (a, b) => a + Math.random() * (b - a);
+    const cantidad = innerWidth < 600 ? 110 : 180;
+    // Dos chorros desde las esquinas de abajo y una lluvia suave desde arriba
+    const piezas = Array.from({ length: cantidad }, (_, i) => {
+      const tipo = i % 3;
+      const desdeIzq = i % 2 === 0;
+      const lluvia = tipo === 2;
+      return {
+        x: lluvia ? azar(0, innerWidth) : (desdeIzq ? -10 : innerWidth + 10),
+        y: lluvia ? azar(-innerHeight * .6, -20) : innerHeight * azar(.55, .85),
+        vx: lluvia ? azar(-.6, .6) : (desdeIzq ? 1 : -1) * azar(4, 11),
+        vy: lluvia ? azar(1, 2.5) : azar(-15, -8),
+        ancho: azar(9, 15), alto: azar(5, 8),
+        giro: azar(0, Math.PI * 2), velGiro: azar(-.25, .25),
+        vaiven: azar(0, Math.PI * 2),
+        color: colores[i % colores.length],
+        forma: i % 5 === 0 ? 'circulo' : 'papel',
+      };
+    });
+
+    const inicio = performance.now(), duracion = 5200;
+    function cuadro(t) {
+      const pasado = t - inicio;
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      const desvanecer = Math.min(1, Math.max(0, (duracion - pasado) / 900));
+      piezas.forEach((p) => {
+        p.vy += .22;                    // gravedad
+        p.vx *= .985; p.vy *= .985;     // rozamiento del aire
+        p.vy = Math.min(p.vy, 3.2);     // caen planeando
+        p.vaiven += .08;
+        p.x += p.vx + Math.sin(p.vaiven) * .8;
+        p.y += p.vy;
+        p.giro += p.velGiro;
+        ctx.save();
+        ctx.globalAlpha = desvanecer;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.giro);
+        ctx.fillStyle = p.color;
+        if (p.forma === 'circulo') {
+          ctx.beginPath(); ctx.arc(0, 0, p.alto * .7, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.scale(1, Math.cos(p.vaiven));   // el papel da vueltas
+          ctx.fillRect(-p.ancho / 2, -p.alto / 2, p.ancho, p.alto);
+        }
+        ctx.restore();
+      });
+      if (pasado < duracion) requestAnimationFrame(cuadro);
+      else { window.removeEventListener('resize', ajustar); lienzo.remove(); }
+    }
+    requestAnimationFrame(cuadro);
+  }
+
+  if (quiereConfeti && !reducirMovimiento && 'IntersectionObserver' in window) {
+    const observadorConfeti = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      observadorConfeti.disconnect();
+      lanzarConfeti();
+    }, { threshold: 0.6 });
+    observadorConfeti.observe(document.getElementById('titulo-intro'));   // el día la cuenta atrás no está: salta con el título
+  }
+})();
+</script>
+
+</body>
+</html>

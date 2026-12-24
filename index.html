@@ -916,13 +916,13 @@ window.scrollTo(0, 0);
       <p class="etiqueta">NUESTRA HISTORIA</p>
       <h2 class="cursiva">En un lugar de La Mancha...</h2>
       <p class="cursiva revelar">
-        ... de cuyo nombre sí queremos acordarnos, dos caminos se cruzaron para convertirse en uno.
+        ... de cuyo nombre sí queremos acordarnos, dos caminos se encontraron para convertirse en uno.
       </p>
       <p class="cursiva revelar">
-        <span class="marca" id="marca-cordoba">Córdoba</span>, Ciudad Real, <span class="marca" id="marca-valdepenas">Valdepeñas</span>, Barcelona... personas y momentos que han formado parte de nuestra historia y que nos han visto crecer.
+        Entre <span class="marca" id="marca-cordoba">Córdoba</span> y <span class="marca" id="marca-valdepenas">Valdepeñas</span>, pasando por Barcelona y Ciudad Real... personas y momentos que han formado parte de nuestra historia y que nos han visto crecer.
       </p>
       <p class="cursiva revelar">
-        Doce años después seguimos eligiéndonos cada día, porque lo mejor de nuestra historia todavía está por llegar.
+        Doce años después seguimos eligiéndonos cada día, porque lo mejor de nuestra aventura todavía está por llegar.
       </p>
       </div>
 
@@ -948,8 +948,8 @@ window.scrollTo(0, 0);
           </g>
           </g>
           <g class="dc-ciudad dc-ciudad-mol">
-          <path class="dc-hueco" data-tras="7" d="M185.4 119L177.3 70.1L174.5 60.7H157.5L154.7 70.1L146.6 119Z"/>
-          <path class="trazo dc-silueta" pathLength="1" d="M208 118H186L178 70L175 60H157L154 70L146 118H115"/>
+          <path class="dc-hueco" data-tras="7" d="M185.4 119V70.1L174.5 60.7H157.5L146.6 70.1V119Z"/>
+          <path class="trazo dc-silueta" pathLength="1" d="M208 118H186V70L175 60H157L146 70V118H115"/>
           <g class="dc-detalle dc-molino">
             <path class="trazo" pathLength="1" d="M160 118v-12a6 6 0 0 1 12 0v12"/>
             <path class="trazo" pathLength="1" d="M163.5 84h5v6.5h-5z"/>
@@ -1069,10 +1069,6 @@ window.scrollTo(0, 0);
 <section class="lugar" id="lugar">
   <p class="etiqueta">EL ESCENARIO DE NUESTRO DÍA</p>
   <h2 class="cursiva">Dos lugares especiales</h2>
-  <p class="revelar">
-    Primero compartiremos nuestra ceremonia
-    y después continuaremos la celebración
-    en un lugar preparado para disfrutar.
   </p>
 
   <div class="contenedor ubicaciones-grid">
@@ -1193,7 +1189,7 @@ window.scrollTo(0, 0);
 <!-- DESPEDIDA -->
 
 <section class="final">
-  <p class="etiqueta">CON TODO NUESTRO CARIÑO</p>
+  <p class="etiqueta">Estamos deseando compartirlo contigo</p>
 
   <img class="revelar"
        src="imagenes/despedida.webp?v=2"
@@ -1201,9 +1197,9 @@ window.scrollTo(0, 0);
        decoding="async"
        alt="Rosa y Guillermo frente a una cascada en Islandia">
 
-  <h2 class="cursiva">Estamos deseando compartirlo contigo</h2>
-  <p class="revelar">Gracias por formar parte de nuestra historia.</p>
-  <p class="cursiva revelar">Con mucho amor,</p>
+  <h2 class="cursiva">Vuestra presencia es el mejor regalo.</h2>
+  <p class="revelar">Si además queréis contribuir a nuestro viaje de novios, aquí tenéis nuestros datos. </p>
+  <p class="revelar">ES48 0182 5322 2102 0361 9012<br> Guillermo Muñoz López <br>Rosa Soler Serrano </p>
   <p class="firma revelar" aria-label="R &amp; G">
     <svg viewBox="0 0 200 80" aria-hidden="true">
       <defs>
@@ -1459,7 +1455,7 @@ window.scrollTo(0, 0);
   const TROZO_VUELO = 80;
   // Siluetas de la figura (mismas coordenadas que su SVG); el JS las pasa a px de la capa del recorrido
   const SILUETA_MEZQUITA = 'M14 118H20V114H21.5V89H18V86H20V58H24A18 18 0 0 1 60 58A18 18 0 0 1 96 58H100V86H102V89H98.5V114H100V118H123';
-  const SILUETA_MOLINO = 'M208 118H186L178 70L175 60H157L154 70L146 118H115';
+  const SILUETA_MOLINO = 'M208 118H186L186 70L175 60H157L146 70L146 118H115';
   const n = (v) => v.toFixed(1);
   function aPx(d, X, Y, s) {
     const t = d.match(/[A-Za-z]|-?[\d.]+/g);
